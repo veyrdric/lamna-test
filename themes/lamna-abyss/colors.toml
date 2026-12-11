@@ -1,0 +1,32 @@
+# Lamna Abyss — Signature pelagic shark theme for Project Lamna
+mode = "dark"
+
+accent    = "#5ccfe6"
+selection = "#192836"
+muted     = "#5c6e80"
+
+background         = "#0a0e14"
+dark_background    = "#070a0f"
+darker_background  = "#040609"
+lighter_background = "#131b24"
+
+foreground        = "#d4dde6"
+dark_foreground   = "#8294a6"
+light_foreground  = "#e8eff5"
+bright_foreground = "#f5f9fc"
+
+red     = "#e05260"
+yellow  = "#e0b86c"
+orange  = "#e08a5c"
+green   = "#66c2a5"
+cyan    = "#5ccfe6"
+blue    = "#6ca4e0"
+magenta = "#9d86d6"
+brown   = "#8c7a6b"
+
+bright_red     = "#f26d7a"
+bright_yellow  = "#f0cc84"
+bright_green   = "#82d9bd"
+bright_cyan    = "#85e0f2"
+bright_blue    = "#8cbbf0"
+bright_magenta = "#b6a3e6"

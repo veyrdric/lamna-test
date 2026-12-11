@@ -1,0 +1,121 @@
+/* Project Lamna — Theme-driven Waybar */
+@import "theme.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-size: 12px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @bg_bar;
+  color: @fg;
+}
+
+#custom-cachy {
+  background-image: url("/home/veyrdric/.config/lamna/waybar/cachy-white.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 15px 15px;
+  min-width: 28px;
+  margin-left: 6px;
+}
+
+#custom-cachy:hover {
+  background-image: url("/home/veyrdric/.config/lamna/waybar/cachy-crimson.png");
+}
+
+#workspaces {
+  margin: 0 4px;
+}
+
+#workspaces button {
+  color: @muted;
+  background: transparent;
+  min-width: 0;
+  min-height: 0;
+  padding: 1px 6px;
+  margin: 4px 2px;
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+#workspaces button label {
+  padding: 0;
+  margin: 0;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  color: @bg_dark;
+  background: @fg_bright;
+  font-weight: 700;
+}
+
+#workspaces button.urgent {
+  color: @fg_bright;
+  background: @accent;
+}
+
+#workspaces button:hover {
+  color: @fg_bright;
+  background: alpha(@bg_light, 0.85);
+}
+
+#clock {
+  color: @fg_bright;
+  font-weight: 500;
+  padding: 0 6px 0 8px;
+}
+
+#custom-weather {
+  color: @fg;
+  font-size: 14px;
+  padding: 0 8px 0 2px;
+}
+
+#custom-frenzy.active {
+  color: @bg_dark;
+  background: @accent;
+  font-weight: 700;
+  font-size: 10.5px;
+  padding: 0 8px;
+  margin: 4px 6px;
+  border-radius: 2px;
+}
+
+#custom-frenzy.inactive {
+  padding: 0;
+  margin: 0;
+}
+
+#custom-expand-icon {
+  color: @muted;
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+#custom-expand-icon:hover {
+  color: @accent;
+}
+
+#tray {
+  padding: 0 6px;
+}
+
+#bluetooth, #network, #pulseaudio, #cpu, #battery {
+  color: @fg_bright;
+  font-size: 13px;
+  padding: 0 7px;
+}
+
+#battery {
+  font-size: 11.5px;
+  padding-right: 12px;
+}
+
+#battery.critical, #pulseaudio.muted, #network.disconnected {
+  color: @alert;
+}

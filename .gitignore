@@ -1,0 +1,17 @@
+# Compilación
+rust/target/
+bin/
+# Generado por `lamna theme set` / estado local
+state/
+.current-bg
+niri/theme.kdl
+niri/gamemode.kdl
+waybar/theme.css
+waybar/cachy-*.png
+foot/foot.ini
+kitty/kitty.conf
+fuzzel/fuzzel.ini
+mako/config
+btop/themes/lamna-current.theme
+starship/starship.toml
+hyprlock/hyprlock.conf

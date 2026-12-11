@@ -1,0 +1,75 @@
+# Abstract Black — an Omarchy 4 theme for near-achromatic black wallpapers.
+#
+# Both of this theme's backgrounds are monochrome: the extruded 3D lattice
+# averages #141416 and the desert dunes are a pure grey ramp. There is no hue
+# in either to draw a palette from, so the colour here is a decision rather
+# than an extraction: the base is true neutral black, and the one colour in
+# the chrome is the light falling on it — a cold silver-blue, the colour of
+# moonlight on a matte black surface.
+#
+# Everything that is not chrome (the ANSI ramp) stays a legible terminal
+# palette: a console green for git diff and btop, amber and orange for
+# warnings, blue and violet for links and keywords.
+#
+# Comments stay on their own lines. `key = "value" # note` is valid TOML and
+# every Omarchy consumer parses it correctly, but omacalc reads colors.toml
+# with a parser that takes the rest of the line as the value, so an inline
+# comment leaves it without a usable palette and it draws an empty black
+# window. Same rule kept in the shell.*.toml files.
+
+mode = "dark"
+
+# accent    <- moonlight on black: a cold silver-blue, 9.1:1 on `background`
+# selection <- the accent pulled down into the shadows. It is the only chrome
+#              value that is allowed any hue of its own, and only a little:
+#              +9 blue over neutral, half of what it first carried.
+# muted     <- the lattice's lit edge (#2f3136), lifted to 3.1:1 for comments
+accent    = "#8fb4de"
+selection = "#202329"
+muted     = "#5a5f6b"
+
+# True neutral black, and it has to be measured rather than eyeballed. These
+# four values stack: a GTK sidebar is one translucent surface over another, so
+# a tint of +5 blue in `lighter_background` composites to +8 on screen and the
+# panel reads visibly blue next to the wallpaper. Keep the blue channel equal
+# to the red one in every value here; the accent is where hue belongs.
+#
+# `lighter_background` is exactly #171717, the mean of the dunes wallpaper.
+# `background` goes one step below the lattice wallpaper's #141416, so window
+# transparency has something to lift; the others step either side.
+background         = "#0b0b0b"
+dark_background    = "#080808"
+darker_background  = "#050505"
+lighter_background = "#171717"
+
+# foreground <- the silver highlight on the dune ridge, slightly cooled
+foreground        = "#d7dae0"
+dark_foreground   = "#8d9199"
+light_foreground  = "#e8eaee"
+bright_foreground = "#ffffff"
+
+# A glass rim lit from above: pale silver (#d7e4f8, 40%) catching the top
+# edge and settling into the accent (#8fb4de, 18%) at the bottom (90 degrees
+# = top to bottom). Inactive windows keep only `selection` at 50%, a soft
+# graphite edge in the same glass as the bar and the windows. The shell's
+# [hyprland] tokens take this too, so menus, panels and notifications wear the
+# same rim. Kept in step by hand with hyprland.lua in omarchy-theme-extras,
+# which is written out rather than generated.
+hyprland_active_border   = "rgba(d7e4f866) rgba(8fb4de2e) 90deg"
+hyprland_inactive_border = "rgba(20232980)"
+
+red     = "#e5545a"
+yellow  = "#ecc46a"
+orange  = "#f0894a"
+green   = "#57d9a3"
+cyan    = "#5cd0e0"
+blue    = "#5aa2f0"
+magenta = "#a67cf0"
+brown   = "#8a7a6a"
+
+bright_red     = "#ff757b"
+bright_yellow  = "#f7d68a"
+bright_green   = "#7ceac0"
+bright_cyan    = "#8ae0ee"
+bright_blue    = "#86bcff"
+bright_magenta = "#c29aff"

@@ -1,0 +1,6 @@
+name = "Pieta"
+corner_radius = 0
+border_width = 2
+blur_passes = 2
+foot_alpha = 0.90
+waybar_alpha = 0.88

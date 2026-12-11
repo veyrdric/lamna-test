@@ -1,0 +1,6 @@
+name = "Abstract Black"
+corner_radius = 12
+border_width = 1
+blur_passes = 2
+foot_alpha = 0.80
+waybar_alpha = 0.82

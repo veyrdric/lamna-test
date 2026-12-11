@@ -1,0 +1,125 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 4,
+  "modules-left": ["custom/cachy", "niri/workspaces", "custom/frenzy"],
+  "modules-center": ["clock", "custom/weather"],
+  "modules-right": ["group/tray-expander", "bluetooth", "network", "pulseaudio", "cpu", "battery"],
+
+  "custom/cachy": {
+    "format": " ",
+    "tooltip-format": "Lamna Control Hub (Super+Alt+Space)",
+    "on-click": "~/.config/lamna/bin/lamna hunt"
+  },
+
+  "niri/workspaces": {
+    "format": "{index}",
+    "current-only": false
+  },
+
+  "custom/frenzy": {
+    "exec": "~/.config/lamna/bin/lamna frenzy status",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 9,
+    "on-click": "~/.config/lamna/bin/lamna frenzy toggle"
+  },
+
+  "clock": {
+    "format": "{:%A, %B %d - %I:%M %p}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<b><u>{}</u></b>"
+      }
+    }
+  },
+
+  "custom/weather": {
+    "exec": "~/.config/lamna/scripts/weather-icon.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "format": "{}",
+    "on-click": "rm -f ~/.cache/lamna-weather.json"
+  },
+
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "children-class": "tray-group-item",
+      "click-to-reveal": true
+    },
+    "modules": [
+      "custom/expand-icon",
+      "tray"
+    ]
+  },
+
+  "custom/expand-icon": {
+    "format": "",
+    "tooltip-format": "Apps en segundo plano"
+  },
+
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth: {status}\nClic izq: Gestor | Clic der: Encender/Apagar",
+    "tooltip-format-connected": "Conectado: {device_alias}\nClic izq: Gestor | Clic der: Apagar",
+    "on-click": "~/.config/lamna/scripts/terminal.sh --tui ~/.config/lamna/bin/lamna bluetooth",
+    "on-click-right": "rfkill toggle bluetooth"
+  },
+
+  "network": {
+    "format-wifi": "{icon}",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nClic izq: Wi-Fi (nmtui) | Clic der: Editor",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+    "tooltip-format-disconnected": "Desconectado — clic para conectar",
+    "on-click": "~/.config/lamna/scripts/terminal.sh --tui ~/.config/lamna/bin/lamna wifi",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "tooltip-format": "Volumen: {volume}%\nClic izq: Mezclador | Clic der: Mutear | Rueda: ±5%",
+    "on-click": "~/.config/lamna/scripts/terminal.sh --tui ~/.config/lamna/bin/lamna audio",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "󰍛",
+    "tooltip-format": "CPU: {usage}% | Carga: {load}\nClic izq: btop | Clic der: Lamna Sonar",
+    "on-click": "~/.config/lamna/scripts/terminal.sh --popup btop -c /home/veyrdric/.config/lamna/btop/btop.conf --themes-dir /home/veyrdric/.config/lamna/btop/themes",
+    "on-click-right": "~/.config/lamna/bin/lamna hunt system"
+  },
+
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo} ({power}W)",
+    "states": {
+      "warning": 25,
+      "critical": 15
+    }
+  }
+}

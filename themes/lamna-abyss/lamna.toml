@@ -1,0 +1,6 @@
+name = "Lamna Abyss"
+corner_radius = 2
+border_width = 1
+blur_passes = 2
+foot_alpha = 0.88
+waybar_alpha = 0.88
